@@ -30,8 +30,14 @@ A single scope that contains all the functionality
 
 ## Method Summary
 ### encrypt 
+**Params**
+
 Type | Name | Summary | Required
 --- | --- | --- | ---
 String | value | value to be encrypted | Required
 EncryptionOptions | options | additional options | optional
 String | secretPassPhrase | Secret Pass Phrase | optional
+
+
+
+**Returns** [String](https://wiki.servoy.com/display/DOCS/String)
