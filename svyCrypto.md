@@ -13,12 +13,14 @@
     options.setKey(INTERNAL_KEY_AES_128);
 
     // ENCRYPT DATA:
-    //you can then simply then call the encrypt function and pass in your desired raw value to be encrypted. This will return a new encrypted string.
+    //execute the encrypt function and pass in your desired raw value to be encrypted. 
+    //This will return a new encrypted string.
     scopes.svyCrypto.encrypt(rawValue, options);
 
     // DECRYPT DATA:
     
-    //you can then simply then call the decrypt function and pass in your encrypted value to be deciphered. This will return a decrypted string.
+    //or execute the decrypt function and pass in your encrypted value to be deciphered. 
+    //This will return a decrypted string.
     scopes.svyCrypto.decrypt(encryptedString, options);
 
 ***
