@@ -35,9 +35,27 @@ A single scope that contains all the functionality
 Type | Name | Summary | Required
 --- | --- | --- | ---
 String | value | value to be encrypted | Required
-EncryptionOptions | options | additional options | optional
+EncryptionOptions | options | encryption options | optional
 String | secretPassPhrase | Secret Pass Phrase | optional
 
 
 
 **Returns** [String](https://wiki.servoy.com/display/DOCS/String)
+
+## Method Summary
+### decrypt 
+**Params**
+
+Type | Name | Summary | Required
+--- | --- | --- | ---
+String | value | encrypted value | Required
+EncryptionOptions | options | encryption options | optional
+String | secretPassPhrase | Secret Pass Phrase | optional
+
+
+**Returns** [String](https://wiki.servoy.com/display/DOCS/String)
+
+## Method Summary
+### createOptions 
+
+**Returns** EncryptionOptions
