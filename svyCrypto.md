@@ -24,3 +24,14 @@
     scopes.svyCrypto.decrypt(encryptedString, options);
 
 ***
+
+# svyCrypto
+A single scope that contains all the functionality
+
+## Method Summary
+### encrypt 
+Type | Name | Summary | Required
+--- | --- | --- | ---
+String | value | value to be encrypted | Required
+EncryptionOptions | options | additional options | optional
+String | secretPassPhrase | Secret Pass Phrase | optional
