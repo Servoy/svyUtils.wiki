@@ -3,9 +3,6 @@
 
 **Example of Usage**
 
-def
-***
-
 
  //Create your own internal AES key to be used:
 
@@ -26,3 +23,5 @@ def
  var options = scopes.svyCrypto.createOptions();
  //you can then simply then call the decrypt function and pass in your encrypted value to be deciphered.  This will return a decrypted string.
  scopes.svyCrypto.decrypt(encryptedString, options);
+
+***
