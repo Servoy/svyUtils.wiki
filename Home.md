@@ -25,11 +25,6 @@ Set of utility methods specifically for the Servoy Smart Client
 ------------------
 Set of utility methods to read, create and manipulate Excel Workbooks. Does not require Microsoft Excel.
 
-[svyCrypto](https://github.com/Servoy/svyUtils/wiki/svyCyrpto)
-------------------
-Set of utility methods for encryption/decryption of data.
-
-
 Table Grid
 ------------------
 Creates in-memory data sources and table view forms of any JSDatSet or JSFoundSet that can be shown in a given tab panel. This is useful if you need to show for example the result of an aggregate query in a table form or just need an intermediate table to display.
@@ -45,3 +40,7 @@ Provides a set of Appender plugins for [svyLogManager](https://github.com/Servoy
 UnitTest Utils
 ------------------
 Utility methods for unit testing
+
+[svyCrypto](https://github.com/Servoy/svyUtils/wiki/svyCrypto)
+------------------
+Set of utility methods for encryption and decryption of data.
