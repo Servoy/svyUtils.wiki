@@ -33,10 +33,14 @@ Creates in-memory data sources and table view forms of any JSDatSet or JSFoundSe
 ------------------
 Provides the ability to create simple dialogs containing any number of different fields and text labels. Dialogs are laid out in a a simple two column label/field grid. Dialogs are web client compatible, meaning they handle continuations.
 
-LogManagerAppenders Utils
+[LogManager Appenders](https://github.com/Servoy/svyUtils/wiki/LogManager-Appenders)
 ------------------
-Provides a set of Appenders plugins for the [LogManager](https://github.com/Servoy/svyUtils/wiki/LogManager) Loggers. The implemented appenders allow to append logs in database and in a log file 
+Provides a set of Appender plugins for [svyLogManager](https://github.com/Servoy/svyUtils/wiki/LogManager) loggers. The implemented appenders allow to append logs in database (DbAppender), log to files (RollingFileAppender), log to email (EmailAppender) and log to a console window (PopupAppender). 
 
 UnitTest Utils
 ------------------
 Utility methods for unit testing
+
+[svyCrypto](https://github.com/Servoy/svyUtils/wiki/svyCrypto)
+------------------
+Set of utility methods for encryption and decryption of data.
