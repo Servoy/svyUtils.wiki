@@ -4,6 +4,8 @@ svyExcelUtils is a wrapper for Apache POI's excel library and allows to read and
 # Installation
 svyExcelUtils is dependent on some external libraries, some of which are already part of Servoy's Jasper plugin. So to use the functionality, you need to install at least the basic version of the Jasper plugin available here: https://www.servoyforge.net/projects/servoy-jasperreports/files
 
+Please read the following instructions carefully. Due to different signatures in different Servoy versions and different Jasper plugin versions, there are a few variants of dependencies.
+
 ### Download the libraries matching your Servoy and Jasper plugin version
 
 For support of xlsx, **some additional libraries are required** depending on the Servoy and jasper version you use:
