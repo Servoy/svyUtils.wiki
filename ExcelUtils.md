@@ -4,25 +4,23 @@ svyExcelUtils is a wrapper for Apache POI's excel library and allows to read and
 # Installation
 svyExcelUtils is dependent on some external libraries, some of which are already part of Servoy's Jasper plugin. So to use the functionality, you need to install at least the basic version of the Jasper plugin available here: https://www.servoyforge.net/projects/servoy-jasperreports/files
 
-For support of xlsx and docx (as supported by svyWordUtils), **some additional libraries are required** that can be downloaded here **[poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/poi.zip)** or here **[poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_new_certificate/poi.zip)** for Servoy 8.1.2/7.4.9 or later. Please place all files inside the archive in application_server/plugins/poi.
+For support of xlsx, **some additional libraries are required** that can be downloaded here **[poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/poi.zip)** or here **[poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_new_certificate/poi.zip)** for Servoy 8.1.2/7.4.9 or later. Please place all files inside the archive in application_server/plugins/poi.
 
 To let a smart client know it needs to download these libraries, some adjustments to the jnlp file of the Jasper plugin (application_server/plugins/servoy_jasperreports.jar.jnlp) need to be made:
 
-#### Comment or remove poi-xxx.jar and xalan-xxx.jar
+#### Comment or remove xalan-xxx.jar
 
 In the jnlp file you will find some entries like these
 
 ```xml
-<jar href="/plugins/servoy_jasperreports/poi-3.10.1.jar" download="lazy" part="poi" version="3.10.1"/> 
-   <package name="org.apache.poi.*" part="poi" recursive="true"/> 
-<jar href="/plugins/servoy_jasperreports/xalan-2.7.1.jar" download="lazy" part="xalan" version="2.7.1"/> 
+<jar href="/plugins/servoy_jasperreports/xalan-2.7.2.jar" download="lazy" part="xalan" version="2.7.2"/> 
    <package name="org.apache.*" part="xalan" recursive="true"/> 
    <package name="java_cup.runtime.*" part="xalan" recursive="true"/>
 ```
 
 Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). To not run into **conflicts in developer**, remove or rename from *.jar to *.unused
 
-* xalan-xxx.jar and poi-xxx.jar inside application_server\plugins\servoy_jasperreports
+* xalan-xxx.jar and inside application_server\plugins\servoy_jasperreports
 * jakarta-poi.jar inside application_server\plugins\jakarta-poi
 
 so they don't get loaded by Servoy developer.
@@ -32,18 +30,11 @@ so they don't get loaded by Servoy developer.
 The following lines need to be added to the **`<resources>`** section of the jnlp file:
 
 ```xml
-<!-- Files needed for Apache POI -->
-<jar href="/plugins/poi/poi-3.14-20160307.jar" download="eager" version="%%version%%"/>
-			
-<!-- Files needed for xlsx and docx -->
-<jar href="/plugins/poi/poi-ooxml-3.14-20160307.jar" download="eager" version="%%version%%"/>
-<jar href="/plugins/poi/curvesapi-1.03.jar" download="eager" version="%%version%%"/>
-<jar href="/plugins/poi/ooxml-schemas-1.3.jar" download="eager" version="%%version%%"/>
+<!-- Files needed for xlsx -->
+<jar href="/plugins/poi/poi-ooxml-3.15.jar" download="eager" version="%%version%%"/>
+<jar href="/plugins/poi/curvesapi-1.04.jar" download="eager" version="%%version%%"/>
+<jar href="/plugins/poi/poi-ooxml-schemas-3.15.jar" download="eager" version="%%version%%"/>
 <jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="eager" version="%%version%%"/>
-    
-<!-- Files needed for docx -->
-<jar href="/plugins/poi/poi-scratchpad-3.14-20160307.jar" download="eager" version="%%version%%"/>
-<jar href="/plugins/poi/xdocreport-1.0.4.jar" download="eager" version="%%version%%"/>
 ```
 
 An example Jasper jnlp file can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/servoy_jasperreports.jar.jnlp)**
