@@ -28,7 +28,14 @@ In the jnlp file you will find a reference to xalan-xxx.jar:
    <package name="java_cup.runtime.*" part="xalan" recursive="true"/>
 ```
 
-Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). Please not that this might cause problems if you use an XML datasource in any of your reports. If you can't uncomment this, try and see if the excel functionality you need works correctly before you deploy.
+Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). Please note that this might cause problems if you use an **XML datasource** in any of your reports. If you can't uncomment this, try and see if the excel functionality you need works correctly before you deploy.
+
+If your Jasper plugin uses a version of the Apache POI library older than 3.13 (which is only the case when your Jasper plugin is older that 6.4.1), you need to comment out the reference to that plugin, for example this: 
+
+```xml
+<jar href="/plugins/servoy_jasperreports/poi-3.10.1.jar" download="lazy" part="poi" version="3.10.1"/> 
+   <package name="org.apache.poi.*" part="poi" recursive="true"/> 
+```
 
 To not run into **conflicts in developer**, remove or rename from *.jar to *.unused
 
@@ -41,15 +48,30 @@ so they don't get loaded by Servoy developer.
 
 The following lines need to be added to the **`<resources>`** section of the jnlp file:
 
+##### Jasper plugin 6.4.1 or newer
+
 ```xml
 <!-- Files needed for xlsx -->
-<jar href="/plugins/poi/poi-ooxml-3.15.jar" download="eager" version="%%version%%"/>
-<jar href="/plugins/poi/curvesapi-1.04.jar" download="eager" version="%%version%%"/>
-<jar href="/plugins/poi/poi-ooxml-schemas-3.15.jar" download="eager" version="%%version%%"/>
-<jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="eager" version="%%version%%"/>
+<jar href="/plugins/poi/poi-ooxml-3.15.jar" download="lazy" version="3.15/>
+<jar href="/plugins/poi/curvesapi-1.04.jar" download="lazy" version="1.04"/>
+<jar href="/plugins/poi/poi-ooxml-schemas-3.15.jar" download="lazy" version="3.15"/>
+<jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="lazy" version="2.6.0"/>
 ```
 
-An example Jasper jnlp file can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/servoy_jasperreports.jar.jnlp)**
+An example Jasper jnlp file for version 6.4.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/servoy_jasperreports.jar.jnlp)**
+
+##### Jasper plugin 6.3.1 or older
+
+```xml
+<!-- Files needed for xlsx -->
+<jar href="/plugins/poi/poi-ooxml-3.14-20160307.jar" download="lazy" version="3.14"/>
+<jar href="/plugins/poi/curvesapi-1.03.jar" download="lazy" version="1.03"/>
+<jar href="/plugins/poi/ooxml-schemas-1.3.jar" download="lazy" version="1.3"/>
+<jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="lazy" version="2.6.0"/>
+```
+
+An example Jasper jnlp file vor version 6.3.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/servoy_jasperreports.jar.jnlp)**
+
 
 You may sign the libraries in the poi directory just as you would sign any plugin. For convenience all these libraries are signed with Servoy's certificate. So if you do not sign the application server with your own certificate, you should not run into signature problems.
 
