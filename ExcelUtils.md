@@ -58,7 +58,7 @@ The following lines need to be added to the **`<resources>`** section of the jnl
 <jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="lazy" version="2.6.0"/>
 ```
 
-An example Jasper jnlp file for version 6.4.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/servoy_jasperreports.jar.jnlp)**
+An example Jasper jnlp file for version 6.4.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/servoy_jasperreports.jar.jnlp)**
 
 ##### Jasper plugin 6.3.1 or older
 
@@ -70,7 +70,7 @@ An example Jasper jnlp file for version 6.4.1 can be downloaded here: **[servoy_
 <jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="lazy" version="2.6.0"/>
 ```
 
-An example Jasper jnlp file vor version 6.3.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/servoy_jasperreports.jar.jnlp)**
+An example Jasper jnlp file vor version 6.3.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/servoy_jasperreports.jar.jnlp)**
 
 
 You may sign the libraries in the poi directory just as you would sign any plugin. For convenience all these libraries are signed with Servoy's certificate. So if you do not sign the application server with your own certificate, you should not run into signature problems.
