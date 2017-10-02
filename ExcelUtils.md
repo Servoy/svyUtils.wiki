@@ -4,13 +4,23 @@ svyExcelUtils is a wrapper for Apache POI's excel library and allows to read and
 # Installation
 svyExcelUtils is dependent on some external libraries, some of which are already part of Servoy's Jasper plugin. So to use the functionality, you need to install at least the basic version of the Jasper plugin available here: https://www.servoyforge.net/projects/servoy-jasperreports/files
 
-For support of xlsx, **some additional libraries are required** that can be downloaded here **[poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/poi.zip)** or here **[poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_new_certificate/poi.zip)** for Servoy 8.1.2/7.4.9 or later. Please place all files inside the archive in application_server/plugins/poi.
+### Download the libraries matching your Servoy and Jasper plugin version
 
-To let a smart client know it needs to download these libraries, some adjustments to the jnlp file of the Jasper plugin (application_server/plugins/servoy_jasperreports.jar.jnlp) need to be made:
+For support of xlsx, **some additional libraries are required** depending on the Servoy and jasper version you use:
+
+* For Servoy 8.1.2/7.4.9 or later, Jasper plugin 6.4.1 or later: [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/poi.zip)
+* For Servoy 8.1.2/7.4.9 or later, Jasper plugin 6.3.1 or older: [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_new_certificate/poi.zip)
+* For Servoy <8.1.2/<7.4.9, Jasper plugin 6.3.1 or older: [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/poi.zip)
+
+Please place all files inside the archive in application_server/plugins/poi.
+
+### Jasper plugin jnlp adjustments
+
+To let a smart client know it needs to download these libraries, some adjustments to the jnlp file of the Jasper plugin (application_server/plugins/servoy_jasperreports.jar.jnlp) need to be made. The changes needed depend on the Jasper plugin version used
 
 #### Comment or remove xalan-xxx.jar
 
-In the jnlp file you will find some entries like these
+In the jnlp file you will find a reference to xalan-xxx.jar:
 
 ```xml
 <jar href="/plugins/servoy_jasperreports/xalan-2.7.2.jar" download="lazy" part="xalan" version="2.7.2"/> 
@@ -18,7 +28,9 @@ In the jnlp file you will find some entries like these
    <package name="java_cup.runtime.*" part="xalan" recursive="true"/>
 ```
 
-Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). To not run into **conflicts in developer**, remove or rename from *.jar to *.unused
+Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). Please not that this might cause problems if you use an XML datasource in any of your reports. If you can't uncomment this, try and see if the excel functionality you need works correctly before you deploy.
+
+To not run into **conflicts in developer**, remove or rename from *.jar to *.unused
 
 * xalan-xxx.jar and inside application_server\plugins\servoy_jasperreports
 * jakarta-poi.jar inside application_server\plugins\jakarta-poi
