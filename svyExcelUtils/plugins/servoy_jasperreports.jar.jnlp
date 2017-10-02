@@ -36,7 +36,7 @@
 		<jar href="/plugins/servoy_jasperreports/ecj-4.3.1.jar" download="lazy" part="jdt-compiler" version="4.3.1"/> 
 			<package name="org.eclipse.jdt.*" part="jdt-compiler" recursive="true"/> 
 		
-		<!-- to be removed if you plan to use svyExcelUtils or svyWordUtils 
+		<!-- to be removed if you plan to use svyExcelUtils 
 			<jar href="/plugins/servoy_jasperreports/poi-3.10.1.jar" download="lazy" part="poi" version="3.10.1"/> 
 				<package name="org.apache.poi.*" part="poi" recursive="true"/> 
 			<jar href="/plugins/servoy_jasperreports/xalan-2.7.1.jar" download="lazy" part="xalan" version="2.7.1"/> 
