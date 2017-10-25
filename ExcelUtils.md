@@ -54,7 +54,7 @@ The following lines need to be added to the **`<resources>`** section of the jnl
 
 ```xml
 <!-- Files needed for xlsx -->
-<jar href="/plugins/poi/poi-ooxml-3.15.jar" download="lazy" version="3.15/>
+<jar href="/plugins/poi/poi-ooxml-3.15.jar" download="lazy" version="3.15"/>
 <jar href="/plugins/poi/curvesapi-1.04.jar" download="lazy" version="1.04"/>
 <jar href="/plugins/poi/poi-ooxml-schemas-3.15.jar" download="lazy" version="3.15"/>
 <jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="lazy" version="2.6.0"/>
