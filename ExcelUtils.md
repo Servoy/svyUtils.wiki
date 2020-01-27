@@ -31,7 +31,7 @@ Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugi
    <package name="org.apache.*" part="xalan" recursive="true"/> 
    <package name="java_cup.runtime.*" part="xalan" recursive="true"/>
 ```
-Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). Please note that this might cause problems if you use an **XML datasource** in any of your reports. Note that this is no longer necessary with the Servoy 2019.12.1 or later (see above). To avoid conflicts in developer, rename xalan-xxx.jar inside application_server\plugins\servoy_jasperreports from ".jar" to ".unused".
+Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). Please note that this might cause problems if you use an **XML datasource** in any of your reports. Note that this is no longer necessary with Servoy 2019.12.1 or later (see above). To avoid conflicts in developer, rename xalan-xxx.jar inside application_server\plugins\servoy_jasperreports from ".jar" to ".unused".
 
 Now, add the following lines to the **`<resources>`** section of the jnlp file
 
