@@ -14,11 +14,11 @@ You may sign the libraries in the poi directory just as you would sign any plugi
 
 #### Servoy **2019.12.1** or later and Jasper plugin **6.4.1** or later
 
-Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/poi.zip) and place all the jar files contained in application_server/plugins/poi. Then download this [jnlp file](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/svy_excel_utils.jar.jnlp) and drop it into application_server/plugins. Now open the servoy_jasperreports.jar.jnlp file with a text editor and add this
+Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/poi.zip) and copy all the files contained in application_server/plugins/poi. Now open the servoy_jasperreports.jar.jnlp file with a text editor and add this
 
 ```xml
 <!-- svyExcelUtils libraries /-->   
-<extension name="svy_excel_utils.jar" href="/plugins/svy_excel_utils.jar.jnlp" version="%%version%%"/>   
+<extension name="svy_excel_utils.jar" href="/plugins/poi/svy_excel_utils.jar.jnlp" version="%%version%%"/>   
 ```
 in the **`<resources>`** element of the xml.
 
