@@ -2,55 +2,38 @@
 svyExcelUtils is a wrapper for Apache POI's excel library and allows to read and write xls and xlsx files directly from within Servoy.
 
 # Installation
-svyExcelUtils is dependent on some external libraries, some of which are already part of Servoy's Jasper plugin. So to use the functionality, you need to install at least the basic version of the Jasper plugin available here: https://www.servoyforge.net/projects/servoy-jasperreports/files
+svyExcelUtils is dependent on some external libraries, some of which are already part of Servoy's Jasper plugin. So to use the functionality, you need to install at least the basic version of the latest Jasper plugin available here: https://www.servoyforge.net/projects/servoy-jasperreports/files
 
 Please read the following instructions carefully. Due to different signatures in different Servoy versions and different Jasper plugin versions, there are a few variants of dependencies.
 
-### Download the libraries matching your Servoy and Jasper plugin version
+### Download required libraries and make jasper plugin jnlp adjustments
 
-For support of xlsx, **some additional libraries are required** depending on the Servoy and jasper version you use:
+For support of xlsx, **some additional libraries are required** depending on the Servoy version you use. To let a smart client know it needs to download these libraries, some adjustments to the jnlp file of the Jasper plugin (application_server/plugins/servoy_jasperreports.jar.jnlp) need to be made. The changes needed depend on the Jasper plugin version used.
 
-* For Servoy 8.1.2/7.4.9 or later, Jasper plugin 6.4.1 or later: [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/poi.zip)
-* For Servoy 8.1.2/7.4.9 or later, Jasper plugin 6.3.1 or older: [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_new_certificate/poi.zip)
-* For Servoy <8.1.2/<7.4.9, Jasper plugin 6.3.1 or older: [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/poi.zip)
+You may sign the libraries in the poi directory just as you would sign any plugin. For convenience all these libraries are signed with Servoy's certificate. So if you do not sign the application server with your own certificate, you should not run into signature problems.
 
-Please place all files inside the archive in application_server/plugins/poi.
+#### Servoy **2019.12.1** or later and Jasper plugin **6.4.1** or later
 
-### Jasper plugin jnlp adjustments
+Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/poi.zip) and place all the jar files contained in application_server/plugins/poi. Then download this [jnlp file](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/svy_excel_utils.jar.jnlp) and drop it into application_server/plugins. Now open the servoy_jasperreports.jar.jnlp file with a text editor and add this
 
-To let a smart client know it needs to download these libraries, some adjustments to the jnlp file of the Jasper plugin (application_server/plugins/servoy_jasperreports.jar.jnlp) need to be made. The changes needed depend on the Jasper plugin version used
+```xml
+<!-- svyExcelUtils libraries /-->   
+<extension name="svy_excel_utils.jar" href="/plugins/svy_excel_utils.jar.jnlp" version="%%version%%"/>   
+```
+in the **`<resources>`** element of the xml.
 
-#### Comment or remove xalan-xxx.jar
+#### Servoy **8.1.2/7.4.9** or later and Jasper plugin **6.4.1** or later
 
-In the jnlp file you will find a reference to xalan-xxx.jar:
+Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/poi.zip) and place all the jar files contained in application_server/plugins/poi. Now open the servoy_jasperreports.jar.jnlp file with a text editor and remove the reference to xalan-xxx.jar:
 
 ```xml
 <jar href="/plugins/servoy_jasperreports/xalan-2.7.2.jar" download="lazy" part="xalan" version="2.7.2"/> 
    <package name="org.apache.*" part="xalan" recursive="true"/> 
    <package name="java_cup.runtime.*" part="xalan" recursive="true"/>
 ```
+Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). Please note that this might cause problems if you use an **XML datasource** in any of your reports. Note that this is no longer necessary with the Servoy 2019.12.1 or later (see above). To avoid conflicts in developer, rename xalan-xxx.jar inside application_server\plugins\servoy_jasperreports from ".jar" to ".unused".
 
-Either remove or comment these lines out (by nesting them into a comment <!-- ... -->). Please note that this might cause problems if you use an **XML datasource** in any of your reports. If you can't uncomment this, try and see if the excel functionality you need works correctly before you deploy.
-
-If your Jasper plugin uses a version of the Apache POI library older than 3.13 (which is only the case when your Jasper plugin is older that 6.4.1), you need to comment out the reference to that plugin, for example this: 
-
-```xml
-<jar href="/plugins/servoy_jasperreports/poi-3.10.1.jar" download="lazy" part="poi" version="3.10.1"/> 
-   <package name="org.apache.poi.*" part="poi" recursive="true"/> 
-```
-
-To not run into **conflicts in developer**, remove or rename from *.jar to *.unused
-
-* xalan-xxx.jar and inside application_server\plugins\servoy_jasperreports
-* jakarta-poi.jar inside application_server\plugins\jakarta-poi
-
-so they don't get loaded by Servoy developer.
-
-#### Add a few entries to the jnlp file
-
-The following lines need to be added to the **`<resources>`** section of the jnlp file:
-
-##### Jasper plugin 6.4.1 or newer
+Now, add the following lines to the **`<resources>`** section of the jnlp file
 
 ```xml
 <!-- Files needed for xlsx -->
@@ -59,23 +42,6 @@ The following lines need to be added to the **`<resources>`** section of the jnl
 <jar href="/plugins/poi/poi-ooxml-schemas-3.15.jar" download="lazy" version="3.15"/>
 <jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="lazy" version="2.6.0"/>
 ```
-
-An example Jasper jnlp file for version 6.4.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/servoy_jasperreports.jar.jnlp)**
-
-##### Jasper plugin 6.3.1 or older
-
-```xml
-<!-- Files needed for xlsx -->
-<jar href="/plugins/poi/poi-ooxml-3.14-20160307.jar" download="lazy" version="3.14"/>
-<jar href="/plugins/poi/curvesapi-1.03.jar" download="lazy" version="1.03"/>
-<jar href="/plugins/poi/ooxml-schemas-1.3.jar" download="lazy" version="1.3"/>
-<jar href="/plugins/poi/xmlbeans-2.6.0.jar" download="lazy" version="2.6.0"/>
-```
-
-An example Jasper jnlp file vor version 6.3.1 can be downloaded here: **[servoy_jasperreports.jar.jnlp](/Servoy/svyUtils/wiki/svyExcelUtils/plugins/servoy_jasperreports.jar.jnlp)**
-
-
-You may sign the libraries in the poi directory just as you would sign any plugin. For convenience all these libraries are signed with Servoy's certificate. So if you do not sign the application server with your own certificate, you should not run into signature problems.
 
 # Creating Excel files
 Want to get started and do the reading later? Check out the following snippet:
