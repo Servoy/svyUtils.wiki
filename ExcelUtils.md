@@ -18,7 +18,7 @@ Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/po
 
 ```xml
 <!-- svyExcelUtils libraries /-->   
-<extension name="svy_excel_utils.jar" href="/plugins/poi/svy_excel_utils.jar.jnlp" version="%%version%%"/>   
+<extension name="svy_utils_excel.jar" href="/plugins/poi/svy_utils_excel.jar.jnlp" version="%%version%%"/>   
 ```
 in the **`<resources>`** element of the xml.
 
