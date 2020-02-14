@@ -12,6 +12,8 @@ For support of xlsx, **some additional libraries are required** depending on the
 
 You may sign the libraries in the poi directory just as you would sign any plugin. For convenience all these libraries are signed with Servoy's certificate. So if you do not sign the application server with your own certificate, you should not run into signature problems.
 
+Please make sure you are using the Jasper plugin version that **matches the Servoy version**. You can find the right version on [ServoyForge](https://www.servoyforge.net/projects/servoy-jasperreports/files). There are several downloads of the same plugin version, each signed with the code signing certificate used since a specific Servoy version. For example, for Jasper plugin version 6.4.1 you will find 3 downloads: [Package]_v.6.4.1 (Servoy version < 8.4), [Package]_v.6.4.1_svy84 (Servoy version >= 8.4) and [Package]_v.6.4.1_2019.12.1 (Servoy version >= 2019.12.1).
+
 #### Servoy **2019.12.1** or later and Jasper plugin **6.4.1** or later
 
 Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/poi.zip) and copy all the files contained in application_server/plugins/poi. Now open the servoy_jasperreports.jar.jnlp file with a text editor and add this
@@ -21,8 +23,6 @@ Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/po
 <extension name="svy_utils_excel.jar" href="/plugins/poi/svy_utils_excel.jar.jnlp" version="%%version%%"/>   
 ```
 in the **`<resources>`** element of the xml.
-
-**Important note**: Since Servoy 2019.12.1 all jars are signed with a new code signing certificate by Servoy. Please make sure you are using the jasper plugin version that is signed with the same certificate. You can find the right version on [ServoyForge](https://www.servoyforge.net/projects/servoy-jasperreports/files). Choose the package you need and make sure you download the version marked as **v.6.4.1_2019.12.1** (or later, if available).
 
 #### Servoy **8.1.2/7.4.9** or later and Jasper plugin **6.4.1** or later
 
