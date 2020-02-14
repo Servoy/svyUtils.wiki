@@ -22,6 +22,8 @@ Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/po
 ```
 in the **`<resources>`** element of the xml.
 
+**Important note**: Since Servoy 2019.12.1 all jars are signed with a new code signing certificate by Servoy. Please make sure you are using the jasper plugin version that is signed with the same certificate. You can find the right version on [ServoyForge](https://www.servoyforge.net/projects/servoy-jasperreports/files). Choose the package you need and make sure you download the version marked as **v.6.4.1_2019.12.1** (or later, if available).
+
 #### Servoy **8.1.2/7.4.9** or later and Jasper plugin **6.4.1** or later
 
 Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_jasper_plugin_641/poi.zip) and place all the jar files contained in application_server/plugins/poi. Now open the servoy_jasperreports.jar.jnlp file with a text editor and remove the reference to xalan-xxx.jar:
