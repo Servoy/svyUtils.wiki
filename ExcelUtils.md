@@ -16,7 +16,9 @@ Please make sure you are using the Jasper plugin version that **matches the Serv
 
 #### Servoy **2020.03** or later and Jasper plugin **6.12.2** or later
 
-Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2020_03/poi.zip) and copy all the files contained in application_server/plugins/poi. Now open the servoy_jasperreports.jar.jnlp file with a text editor and add this
+Make sure you have downloaded version 1.4.1 or later of the svyUtils solution.
+
+Then download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2020_03/poi.zip) and copy all the files contained in application_server/plugins/poi. Now open the servoy_jasperreports.jar.jnlp file with a text editor and add this
 
 ```xml
 <!-- svyExcelUtils libraries /-->   
