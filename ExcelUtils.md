@@ -24,7 +24,7 @@ Then download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2020_03
 <!-- svyExcelUtils libraries /-->   
 <extension name="svy_utils_excel.jar" href="/plugins/poi/svy_utils_excel.jar.jnlp" version="%%version%%"/>   
 ```
-in the **`<resources>`** element of the xml.
+at the end of the **`<resources>`** element of the xml.
 
 #### Servoy **2019.12.1** or later and Jasper plugin **6.4.1** or later
 
@@ -34,7 +34,7 @@ Download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2019_12_1/po
 <!-- svyExcelUtils libraries /-->   
 <extension name="svy_utils_excel.jar" href="/plugins/poi/svy_utils_excel.jar.jnlp" version="%%version%%"/>   
 ```
-in the **`<resources>`** element of the xml.
+at the end of the **`<resources>`** element of the xml.
 
 #### Servoy **8.1.2/7.4.9** or later and Jasper plugin **6.4.1** or later
 
