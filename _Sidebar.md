@@ -1,5 +1,12 @@
 [**Home**](https://github.com/Servoy/svyUtils/wiki)
 
+Home
+Custom Dialogs
+ExcelUtils
+LogManager
+LogManager Appenders
+svyCrypto
+
 ***
 
 **API Documentation**
