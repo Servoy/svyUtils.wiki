@@ -36,22 +36,14 @@ function createTags() {
 
 As you can see, a **DocumentEditor** object was created and bound to the runtime component. Then a **TagBuilder** object was then requested and bound to a specific data source `datasources.db.example_data.orders`. The tag builder can then generate field tags, using the **addField** method. Each field can be a primary or related data provider in the context of the tag builder's data source.  
 
-The result could look something like this:![Foobar](images/TagLibs.JPG)
+The result could look something like this:
 
-
-
-
-
-
-
-
-
-
+<img src="images/TagLibs.JPG" alt="Basic Example" style="zoom:50%;" />
 
 
 #### Customize Tag Display Value
 
-
+foobar
 
 
 
