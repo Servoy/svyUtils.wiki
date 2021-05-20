@@ -38,7 +38,7 @@ As you can see, a **DocumentEditor** object was created and bound to the runtime
 
 The result could look something like this:
 
-<img src="images/TagLibs.JPG" alt="Basic Example" style="zoom:50%;" />
+<img src="images/TagLibs.JPG" alt="Basic Example" style="zoom:33%;" />
 
 
 #### Customize Tag Display Value
