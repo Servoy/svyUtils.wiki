@@ -25,8 +25,6 @@ Then install the `svyUtils$documentEditor` module, also via the SPM. (Choose the
 
 This module provides methods to embed custom data-bound tag libraries in the component with a simple API. The tags allow end users do design custom documents which can easily be [merged with data](#document-merge). This gives the best experience for end-users, who won't need to understand anything about your database or your code. 
 
-[For more info on tag libs and how to set tags at design-time, please see]: https://github.com/Servoy/smartDocumentEditor/wiki	"Smart Doc Editor wiki docs"
-
 *For more info on tag libs and how to set tags at design-time, please see the [Smart Doc Editor](https://github.com/Servoy/smartDocumentEditor/wiki) wiki topic on **mention feeds***.
 
 #### Basic Example
@@ -48,7 +46,7 @@ function createTags() {
 
 As you can see, a [DocumentEditor](#documenteditor) object was created and bound to the runtime component. Then a [TagBuilder](#tagbuilder) object was then requested and bound to a specific data source `datasources.db.example_data.orders`. The tag builder can then generate field tags, using the [addField](#addfield) method. Each field can be a primary or related `DataProvider` in the context of the tag builder's data source.  
 
-The result could look something like this:
+The list of available tags is shown in a type-ahead selector whenever the `#` key is pressed. The result could look something like this:
 
 <img src="images/TagLibs.JPG" alt="Basic Example" width="50%" height="50%" />
 
@@ -93,7 +91,7 @@ The result could look something like this:
 
 ### Repeat Tags
 
-
+Because tag libraries are data-bound, they can be used to generate repeating content. This happens automatically when a relation is specified in the [addField](#addfield) method. The TagBuilder assumed a related [FoundSet](https://wiki.servoy.com/display/DOCS/JSFoundSet) could have many records. Therefore any related data provider will generate a repeat tag. 
 
 
 
@@ -120,3 +118,13 @@ A document editor component can be initialized to have custom tag libraries embe
 Methods
 
 #### Exporter
+
+|                  |          |
+| ---------------- | -------- |
+| this is **bold** | *FOOBAR* |
+
+```javascript
+function foo()
+```
+
+<img src="images/TagLibs.JPG" alt="text" style="zoom:33%;" />
