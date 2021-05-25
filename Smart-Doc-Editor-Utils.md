@@ -1,14 +1,12 @@
-[TOC]
 
-### Module Overview
 
-Servoy ships a **[Smart Doc Editor](https://github.com/Servoy/smartDocumentEditor/wiki)** component for rich in-app document editing. To compliment this component, we introduced this `svyUtils$documentEditor` module as part of the `SvyUtils` offering. This module provides additional utilities to manage:
+#### Contents
 
-**Tag Libraries**
-
-**Document Merge**
-
-**PDF Export**
+[Getting Started](#getting-started)
+[Custom Tag Libraries](#custom-tag-libraries)
+[Document Merge](#document-merge)
+[PDF Export](#pdf-export)
+[API Reference](#api-reference)
 
 
 
@@ -16,6 +14,8 @@ Servoy ships a **[Smart Doc Editor](https://github.com/Servoy/smartDocumentEdito
 
 
 ### Getting Started
+
+Servoy ships a **[Smart Doc Editor](https://github.com/Servoy/smartDocumentEditor/wiki)** component for rich in-app document editing. To compliment this component, we introduced this `svyUtils$documentEditor` module as part of the `SvyUtils` offering. This module provides additional utilities to manage custom tag libraries, document merge and PDF export.
 
 Install the [Smart Doc Editor](https://github.com/Servoy/smartDocumentEditor/wiki)  component via the Servoy Package Manager (SPM), if you have not already.
 `Help > Download Install with SPM`  This is a required dependency.
@@ -305,9 +305,72 @@ var displayContent = scopes.svyDocEditor.mergeTags(content, record);
 
 
 
-#### DocumentEditor
+------
 
-An simple object to wrap a document editor component instance, exposing basic methods
+#### DocumentEditor 
+
+An simple class to wrap a document editor component instance, exposing basic methods.
+
+##### Method Summary
+
+| Return Type                                           | Method                       | Summary                                                      |
+| ----------------------------------------------------- | ---------------------------- | ------------------------------------------------------------ |
+| [TagBuilder](#tagbuilder)                             | **[tagBuilder](tagbuilder)** | Gets a tag builder instance bound to this editor             |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **[getContent](getcontent)** | Gets the HTML content from this editor object, with options to inline CSS and filter style sheet. |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **[mergeTags](#mergetags)**  | Merges this editor's content with data, includes options to inline CSS and filter style sheet. |
+
+
+
+##### Method Details
+
+------
+
+###### tagBuilder
+
+Gets a tag builder instance bound to this editor. 
+
+**Params**: *None*
+
+| Type                                                         | Name           | Summary                                                      | Required |
+| ------------------------------------------------------------ | -------------- | ------------------------------------------------------------ | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String)\|[JSDataSource](https://wiki.servoy.com/display/DOCS/JSDataSource) | **dataSource** | The data source to use for building tags. Can be the name or the actual data source object. | required |
+
+**Returns**: [TagBuilder](#tagbuilder) which can generate tags for this editor
+
+**Example**:
+
+```javascript
+var tagBuilder = editor.tagBuilder(datasources.db.example_data.orders)
+```
+
+
+
+------
+
+###### mergeTags
+
+Merges a document template with data, executing repeater tags, replacing field tags and returning the merged content.
+
+**Params**:
+
+| Type                                                      | Name        | Summary                            | Required |
+| --------------------------------------------------------- | ----------- | ---------------------------------- | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String)     | **content** | The document template to be merged | required |
+| [JSRecord](https://wiki.servoy.com/display/DOCS/JSRecord) | **data**    | The data which will be merged      | required |
+
+**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The content which 
+
+**Example**:
+
+```javascript
+var displayContent = scopes.svyDocEditor.mergeTags(content, record);
+```
+
+
+
+------
+
+
 
 #### TagBuilder
 
