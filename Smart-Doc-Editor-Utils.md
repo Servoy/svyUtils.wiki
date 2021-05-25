@@ -107,6 +107,7 @@ tagBuilder
 ```
 
 The result could look something like this:
+
 <img src="images/TagLibs_Repeater.JPG" alt="Repeat Tags" width="33%" height="33%" />
 
 You can see that a `$startRepeater` tag was automatically generated for the `quantity` field. This is ideal, because we know that each order can have **many** order detail lines. But also notice that no repeater tags were created for the `productname`  field. This is because the (3rd) `repeats` parameter was explicitly set to `false`, as we know that `order_details_to_products` is a **1:1** relation.
