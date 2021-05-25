@@ -1,11 +1,13 @@
-
-
 #### Contents
 
 [Getting Started](#getting-started)
+
 [Custom Tag Libraries](#custom-tag-libraries)
+
 [Document Merge](#document-merge)
+
 [PDF Export](#pdf-export)
+
 [API Reference](#api-reference)
 
 
@@ -307,11 +309,11 @@ var displayContent = scopes.svyDocEditor.mergeTags(content, record);
 
 ------
 
-#### DocumentEditor 
+### DocumentEditor 
 
 An simple class to wrap a document editor component instance, exposing basic methods.
 
-##### Method Summary
+#### Method Summary
 
 | Return Type                                           | Method                       | Summary                                                      |
 | ----------------------------------------------------- | ---------------------------- | ------------------------------------------------------------ |
@@ -321,15 +323,15 @@ An simple class to wrap a document editor component instance, exposing basic met
 
 
 
-##### Method Details
+#### Method Details
 
 ------
 
-###### tagBuilder
+##### tagBuilder
 
 Gets a tag builder instance bound to this editor. 
 
-**Params**: *None*
+**Params**:
 
 | Type                                                         | Name           | Summary                                                      | Required |
 | ------------------------------------------------------------ | -------------- | ------------------------------------------------------------ | -------- |
@@ -343,27 +345,52 @@ Gets a tag builder instance bound to this editor.
 var tagBuilder = editor.tagBuilder(datasources.db.example_data.orders)
 ```
 
-
+#### 
 
 ------
 
-###### mergeTags
+##### getContent
 
-Merges a document template with data, executing repeater tags, replacing field tags and returning the merged content.
+Gets this editor's content, optionally with inline CSS and filtered stylesheet. Ideal to save or export the content.
 
-**Params**:
+**Params**: 
 
-| Type                                                      | Name        | Summary                            | Required |
-| --------------------------------------------------------- | ----------- | ---------------------------------- | -------- |
-| [String](https://wiki.servoy.com/display/DOCS/String)     | **content** | The document template to be merged | required |
-| [JSRecord](https://wiki.servoy.com/display/DOCS/JSRecord) | **data**    | The data which will be merged      | required |
+| Type                                                  | Name                     | Summary                                                      | Required                     |
+| ----------------------------------------------------- | ------------------------ | ------------------------------------------------------------ | ---------------------------- |
+| Boolean                                               | **withInlineCSS**        | Option to also inline the CSS when merging. This is recommend if the result will be exported.<br /><u>Note</u>: There is a performance impact, so this parameter should be ignored if the result will be rendered in the component anyway. | optional: default is `false` |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **filterStyleSheetName** | The style sheet name to filter                               | optional                     |
 
-**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The content which 
+**Returns**: [TagBuilder](#tagbuilder) which can generate tags for this editor
 
 **Example**:
 
 ```javascript
-var displayContent = scopes.svyDocEditor.mergeTags(content, record);
+var tagBuilder = editor.tagBuilder(datasources.db.example_data.orders)
+```
+
+
+
+------
+
+##### mergeTags
+
+Merges this editor's current content with data, executing repeater tags, replacing field tags and returning the merged content. (This is a convenience method to combine scope-level [mergeTags](#mergetags) method with *this* editor's [getContent](#getcontent).)
+
+**Params**:
+
+| Type                                                      | Name                     | Summary                                                      | Required                     |
+| --------------------------------------------------------- | ------------------------ | ------------------------------------------------------------ | ---------------------------- |
+| [JSRecord](https://wiki.servoy.com/display/DOCS/JSRecord) | **data**                 | The data which will be merged                                | required                     |
+| Boolean                                                   | **withInlineCSS**        | Option to also inline the CSS when merging. This is recommend if the result will be exported.<br /><u>Note</u>: There is a performance impact, so this parameter should be ignored if the result will be rendered in the component anyway. | optional: default is `false` |
+| [String](https://wiki.servoy.com/display/DOCS/String)     | **filterStyleSheetName** | The style sheet name to filter                               | optional                     |
+
+**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The merged content 
+
+**Example**:
+
+```javascript
+// INLINE THE CSS AND MERGE TAGS
+var displayContent = editor.mergeTags(record, true);
 ```
 
 
