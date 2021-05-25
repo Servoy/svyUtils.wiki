@@ -188,7 +188,7 @@ Converting rich HTML documents to PDF is no small task and Servoy delivers this 
 
 You can obtain a FREE key from the [Servoy Cloud Control Center](https://admin.servoy-cloud.eu/). From the navigation choose "Add-Ons", and under "Document Printing", click "Generate Key". Your secret key will be displayed. Copy it to your clipboard.
 
-<img src="images/api_key_gen.JPG" alt="Repeat Tags" width="50%" height="50%"/>
+<img src="images/API_Key_gen.JPG" alt="Repeat Tags" width="50%" height="50%"/>
 
 ##### Register your key
 
