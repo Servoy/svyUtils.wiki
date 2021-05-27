@@ -234,12 +234,12 @@ A top-level scope `svyDocEditor` which contains a simple object-oriented API to 
 
 #### Method Summary
 
-| Return Type                                           | Method                               | Summary                                                      |
-| ----------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------ |
-| [DocumentEditor](#documenteditor)                     | **[getInstance](getinstance)**       | Gets a new doc editor instance.                              |
-| [Exporter](#exporter)                                 | **[getExporter](getexporter)**       | Gets an exporter to configure and export documents           |
-| [String](https://wiki.servoy.com/display/DOCS/String) | **[mergeTags](#mergetags)**          | Merges a document template with data, returning the merged content. |
-| None                                                  | **[registerAPIKey](registerapikey)** | Registers/overrides API key for document export service      |
+| Return Type                                           | Method                                | Summary                                                      |
+| ----------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------ |
+| [DocumentEditor](#documenteditor)                     | **[getInstance](#getinstance)**       | Gets a new doc editor instance.                              |
+| [Exporter](#exporter)                                 | **[getExporter](#getexporter)**       | Gets an exporter to configure and export documents           |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **[mergeTags](#mergetags)**           | Merges a document template with data, returning the merged content. |
+| None                                                  | **[registerAPIKey](#registerapikey)** | Registers/overrides API key for document export service      |
 
 
 
@@ -340,11 +340,11 @@ An simple class to wrap a document editor component instance, exposing basic met
 
 #### Method Summary
 
-| Return Type                                           | Method                       | Summary                                                      |
-| ----------------------------------------------------- | ---------------------------- | ------------------------------------------------------------ |
-| [TagBuilder](#tagbuilder)                             | **[tagBuilder](tagbuilder)** | Gets a tag builder instance bound to this editor             |
-| [String](https://wiki.servoy.com/display/DOCS/String) | **[getContent](getcontent)** | Gets the HTML content from this editor object, with options to inline CSS and filter style sheet. |
-| [String](https://wiki.servoy.com/display/DOCS/String) | **[mergeTags](#mergetags)**  | Merges this editor's content with data, includes options to inline CSS and filter style sheet. |
+| Return Type                                           | Method                        | Summary                                                      |
+| ----------------------------------------------------- | ----------------------------- | ------------------------------------------------------------ |
+| [TagBuilder](#tagbuilder)                             | **[tagBuilder](#tagbuilder)** | Gets a tag builder instance bound to this editor             |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **[getContent](#getcontent)** | Gets the HTML content from this editor object, with options to inline CSS and filter style sheet. |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **[mergeTags](#mergetags)**   | Merges this editor's content with data, includes options to inline CSS and filter style sheet. |
 
 
 
@@ -532,16 +532,16 @@ An object to configure and generate document exports (PDF)
 
 #### Method Summary
 
-| Return Type           | Method                               | Summary                                           |
-| --------------------- | ------------------------------------ | ------------------------------------------------- |
-| [Exporter](#exporter) | **[addHeadTag](addheadtag)**         | Adds additional head tags to the exported content |
-| Array\<byte>          | **[exportToPDF](exporttopdf)**       | Exports the content to PDF.                       |
-| [Exporter](#exporter) | **[setContent](setcontent)**         | Sets the content to be exported                   |
-| [Exporter](#exporter) | **[setCSS](setcss)**                 | Set/Override the css in the exporter              |
-| [Exporter](#exporter) | **[setImageURL](serimageurl)**       | Sets the image URL                                |
-| [Exporter](#exporter) | **[setMargin](setmargin)**           | Sets the page margins                             |
-| [Exporter](#exporter) | **[setOrientation](setorientation)** | Sets the page orientation                         |
-| [Exporter](#exporter) | **[setPageSize](setpagesize)**       | Sets the page size                                |
+| Return Type           | Method                                | Summary                                           |
+| --------------------- | ------------------------------------- | ------------------------------------------------- |
+| [Exporter](#exporter) | **[addHeadTag](#addheadtag)**         | Adds additional head tags to the exported content |
+| Array\<byte>          | **[exportToPDF](#exporttopdf)**       | Exports the content to PDF.                       |
+| [Exporter](#exporter) | **[setContent](#setcontent)**         | Sets the content to be exported                   |
+| [Exporter](#exporter) | **[setCSS](#setcss)**                 | Set/Override the css in the exporter              |
+| [Exporter](#exporter) | **[setImageURL](#serimageurl)**       | Sets the image URL                                |
+| [Exporter](#exporter) | **[setMargin](#setmargin)**           | Sets the page margins                             |
+| [Exporter](#exporter) | **[setOrientation](#setorientation)** | Sets the page orientation                         |
+| [Exporter](#exporter) | **[setPageSize](#setpagesize)**       | Sets the page size                                |
 
 
 
