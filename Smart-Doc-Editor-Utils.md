@@ -234,11 +234,12 @@ A top-level scope `svyDocEditor` which contains a simple object-oriented API to 
 
 #### Method Summary
 
-| Return Type                                           | Method                         | Summary                                                      |
-| ----------------------------------------------------- | ------------------------------ | ------------------------------------------------------------ |
-| [DocumentEditor](#documenteditor)                     | **[getInstance](getinstance)** | Gets a new doc editor instance.                              |
-| [Exporter](#exporter)                                 | **[getExporter](getexporter)** | Gets an exporter to configure and export documents           |
-| [String](https://wiki.servoy.com/display/DOCS/String) | **[mergeTags](#mergetags)**    | Merges a document template with data, returning the merged content. |
+| Return Type                                           | Method                               | Summary                                                      |
+| ----------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------ |
+| [DocumentEditor](#documenteditor)                     | **[getInstance](getinstance)**       | Gets a new doc editor instance.                              |
+| [Exporter](#exporter)                                 | **[getExporter](getexporter)**       | Gets an exporter to configure and export documents           |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **[mergeTags](#mergetags)**          | Merges a document template with data, returning the merged content. |
+| None                                                  | **[registerAPIKey](registerapikey)** | Registers/overrides API key for document export service      |
 
 
 
@@ -309,6 +310,30 @@ var displayContent = scopes.svyDocEditor.mergeTags(content, record);
 
 ------
 
+##### registerAPIKey
+
+Registers/overrides [API key](api-key) for document export service, ideally for development/testing. It should be called before using the [Exporter](exporter). The key can also be set in the `servoy.properties` file using the property name `svyDocumentEditorAPIKey`, ideally for production/deployment.
+
+**Params**:
+
+| Type                                                  | Name       | Summary              | Required |
+| ----------------------------------------------------- | ---------- | -------------------- | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **apiKey** | Your private API key | required |
+
+**Returns**: *None*
+
+**Example**:
+
+```javascript
+function onOpen(){
+    scopes.svyDocEditor.registerAPIKey('AOzDghg+j6786SDlkjSSDT/K76KJghLbsH=');
+}
+```
+
+
+
+------
+
 ### DocumentEditor 
 
 An simple class to wrap a document editor component instance, exposing basic methods.
@@ -342,7 +367,7 @@ Gets a tag builder instance bound to this editor.
 **Example**:
 
 ```javascript
-var tagBuilder = editor.tagBuilder(datasources.db.example_data.orders)
+var tagBuilder = editor.tagBuilder(datasources.db.example_data.orders);
 ```
 
 #### 
@@ -358,14 +383,21 @@ Gets this editor's content, optionally with inline CSS and filtered stylesheet. 
 | Type                                                  | Name                     | Summary                                                      | Required                     |
 | ----------------------------------------------------- | ------------------------ | ------------------------------------------------------------ | ---------------------------- |
 | Boolean                                               | **withInlineCSS**        | Option to also inline the CSS when merging. This is recommend if the result will be exported.<br /><u>Note</u>: There is a performance impact, so this parameter should be ignored if the result will be rendered in the component anyway. | optional: default is `false` |
-| [String](https://wiki.servoy.com/display/DOCS/String) | **filterStyleSheetName** | The style sheet name to filter                               | optional                     |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **filterStyleSheetName** | The style sheet name to filter. Only this style sheet will be inline. This is ideal for a custom style to be used, say in an email template.<br /><u>Note</u>: The path and .css extension should be skipped. | optional                     |
 
-**Returns**: [TagBuilder](#tagbuilder) which can generate tags for this editor
+**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The content from this editor, with optional inline CSS and filtered stylesheet.
 
 **Example**:
 
 ```javascript
-var tagBuilder = editor.tagBuilder(datasources.db.example_data.orders)
+// FETCH THE CONTENT, IGNORE DOC CSS. IDEAL FOR SAVING THE DOC OR SHOWING IN AN EDITOR COMPONENT
+var plainContent = editor.getContent();
+
+// FETCH THE CONTENT, INLINE CSS. IDEAL FOR EXPORTING
+var reneredContent = editor.getContent(true);
+
+// FETCH THE CONTENT, INLINE CSS. IDEAL FOR EXPORTING
+var filteredContent = editor.getContent(true, 'myCustomStyle');
 ```
 
 
@@ -382,28 +414,338 @@ Merges this editor's current content with data, executing repeater tags, replaci
 | --------------------------------------------------------- | ------------------------ | ------------------------------------------------------------ | ---------------------------- |
 | [JSRecord](https://wiki.servoy.com/display/DOCS/JSRecord) | **data**                 | The data which will be merged                                | required                     |
 | Boolean                                                   | **withInlineCSS**        | Option to also inline the CSS when merging. This is recommend if the result will be exported.<br /><u>Note</u>: There is a performance impact, so this parameter should be ignored if the result will be rendered in the component anyway. | optional: default is `false` |
-| [String](https://wiki.servoy.com/display/DOCS/String)     | **filterStyleSheetName** | The style sheet name to filter                               | optional                     |
+| [String](https://wiki.servoy.com/display/DOCS/String)     | **filterStyleSheetName** | The style sheet name to filter. Only this style sheet will be inline. This is ideal for a custom style to be used, say in an email template.<br /><u>Note</u>: The path and .css extension should be skipped. | optional                     |
 
 **Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The merged content 
 
 **Example**:
 
 ```javascript
+// MERGE TAGS ON PLAIN CONTENT
+var mergedContent = editor.mergeTags(record, true);
+
 // INLINE THE CSS AND MERGE TAGS
-var displayContent = editor.mergeTags(record, true);
+var mergedRenderedContent = editor.mergeTags(record, true);
+
+// FILTER FOR STYLE SHEET AND MERGE TAGS
+var mergedRenderedContent = editor.mergeTags(record, true, 'myCustomStyle');
 ```
 
 
 
 ------
 
-
-
 #### TagBuilder
 
-A class used to build tag libraries for a document editor component
+A class used to build [custom tag libraries](#custom-tag-libraries) for a bound [document editor](#document-editor) component.
+
+#### Method Summary
+
+| Return Type                                                 | Method                      | Summary                                                      |
+| ----------------------------------------------------------- | --------------------------- | ------------------------------------------------------------ |
+| [TagBuilder](#tagbuilder)                                   | **[addField](#addfield)**   | Add a specified data provider as a field tag                 |
+| *none*                                                      | **[build](#build)**         | Applies the tag lib to the document editor component         |
+| [JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet) | **[getFields](#getfields)** | Returns the field tags as data set, ideally used in a value list in a custom toolbar item. |
+
+
+
+#### Method Details
+
+------
+
+##### addField
+
+Add a specified data provider as a field tag. If the data provider is a [related value](#showing-related-data), then this tag builder may also generate [repeater tags](repeater-tags) for the relation.
+
+**Params**:
+
+| Type                                                  | Name               | Summary                                                      | Required                    |
+| ----------------------------------------------------- | ------------------ | ------------------------------------------------------------ | --------------------------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **dataProviderID** | The data provider, relative the builder's data source. Can be a column, calculation, aggregate or related data provider. | Required                    |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **displayTag**     | An optional display value for the tag. If none specified, then [JSColumn.title](https://wiki.servoy.com/display/DOCS/JSColumn#JSColumn-getTitle()) property is used for a *real* column. If the title property is empty, or the data provider is derived (calculated or aggregated), then the builder will *prettify* the name, with capital casing and spaces. | Optional                    |
+| Boolean                                               | **repeats**        | An optional flag to specify if a related data provider should generate repeater tags. Ideally, this is used to omit 1:1 relations. | Optional, default is `true` |
+
+**Returns**: [TagBuilder](#tagbuilder) for call chaining.
+
+**Example**:
+
+```javascript
+// ADD COLUMN FROM PRIMARY TABLE, DEFAULT DISPLAY
+builder.addField('orderid')
+
+// ADD COLUMN FROM PRIMARY TABLE, OVERRIDE DISPLAY VALUE
+.addField('shipcity', 'Destination City')
+
+// ADD COLUMN FROM FOREIGN TABLE, OVERRIDE DISPLAY VALUE, SPECIFY NO-REPEAT
+.addField('orders_to_customers.companyname', 'Customer.Name',false);
+```
+
+
+
+------
+
+##### build
+
+Applies the tag lib to the bound document editor component.
+
+**Params**: *None*
+
+**Returns**: *None*
+
+**Example**:
+
+```javascript
+// ADD TAGS AND APPLY
+builder
+    .addField('orderid')
+    .addField('shipcity', 'Destination City')
+    .addField('orders_to_customers.companyname', 'Customer.Name',false)
+    .build();
+```
+
+
+
+------
+
+##### getFields
+
+Returns this builder's field tags as data set, ideally used in a value list
+
+**Params**: *None*
+
+**Returns**: [JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet) The field tags, which can be used in a value list.
+
+**Example**:
+
+```javascript
+// GET FIELD TAGS AS A DATA SET
+var fieldTags = builder.getFields();
+```
+
+
+
+------
 
 #### Exporter
 
 An object to configure and generate document exports (PDF)
 
+#### Method Summary
+
+| Return Type           | Method                               | Summary                                           |
+| --------------------- | ------------------------------------ | ------------------------------------------------- |
+| [Exporter](#exporter) | **[addHeadTag](addheadtag)**         | Adds additional head tags to the exported content |
+| Array\<byte>          | **[exportToPDF](exporttopdf)**       | Exports the content to PDF.                       |
+| [Exporter](#exporter) | **[setContent](setcontent)**         | Sets the content to be exported                   |
+| [Exporter](#exporter) | **[setCSS](setcss)**                 | Set/Override the css in the exporter              |
+| [Exporter](#exporter) | **[setImageURL](serimageurl)**       | Sets the image URL                                |
+| [Exporter](#exporter) | **[setMargin](setmargin)**           | Sets the page margins                             |
+| [Exporter](#exporter) | **[setOrientation](setorientation)** | Sets the page orientation                         |
+| [Exporter](#exporter) | **[setPageSize](setpagesize)**       | Sets the page size                                |
+
+
+
+#### Method Details
+
+------
+
+##### addHeadTag
+
+Adds additional head tags to the exported content. Head tags can carry additional metadata and style info to the exported PDF.
+
+**Params**:
+
+| Type                                                  | Name        | Summary                  | Required |
+| ----------------------------------------------------- | ----------- | ------------------------ | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **headTag** | The head tag to be added | Required |
+
+**Returns**: [Exporter](#exporter) for call chaining.
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND ADD CUSTOM HEAD TAGS
+scopes.svyDocEditor.getExporter()
+    .addHeadTag('<head><!-- my custom head tag --></head>')
+    .addHeadTag('<head><!-- another head tag --></head>')
+```
+
+
+
+------
+
+##### exportToPDF
+
+Exports to PDF with 
+
+**Params**: *None*
+
+**Returns**: Array\<byte> The PDF file bytes
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND EXPORT CONTENT
+var bytes = scopes.svyDocEditor.getExporter()
+    .setContent(content)
+    .exportToPDF();
+
+// DOWNLOAD AND OPEN FILE IN BROWSER
+var pdf = plugins.file.createFile('export.pdf')
+plugins.file.writeFile(pdf,bytes);
+plugins.file.openFile(pdf);
+```
+
+
+
+------
+
+##### setContent
+
+Sets the content to be exported. 
+
+**Params**:
+
+| Type                                                  | Name        | Summary                 | Required |
+| ----------------------------------------------------- | ----------- | ----------------------- | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **content** | The content to exported | Required |
+
+**Returns**: [Exporter](#exporter) for call chaining.
+
+**See Also**: [DocumentEditor](#documenteditor).[getContent](#getcontent)
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND SET CONTENT
+var content = editor.getContent()
+scopes.svyDocEditor.getExporter()
+    .setContent(content);
+```
+
+
+
+------
+
+##### setCSS
+
+Sets the CSS to be use in the export. In this way, CSS can be inlined and the PDF is self-contained. 
+
+**Params**:
+
+| Type                                                  | Name    | Summary            | Required |
+| ----------------------------------------------------- | ------- | ------------------ | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **css** | The CSS to be used | Required |
+
+**Returns**: [Exporter](#exporter) for call chaining.
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND SET CSS
+scopes.svyDocEditor.getExporter()
+    .setCSS(css);
+```
+
+
+
+------
+
+##### setImageURL
+
+Sets the Image URL to be use in the export.
+
+**Params**:
+
+| Type                                                  | Name         | Summary       | Required |
+| ----------------------------------------------------- | ------------ | ------------- | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **imageURL** | The Image URL | Required |
+
+**Returns**: [Exporter](#exporter) for call chaining.
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND SET IMAGE URL
+scopes.svyDocEditor.getExporter()
+    .setImageURL(imageURL);
+```
+
+
+
+------
+
+##### setMargin
+
+Sets the page margins
+
+**Params**:
+
+| Type                                                  | Name       | Summary           | Required |
+| ----------------------------------------------------- | ---------- | ----------------- | -------- |
+| [Number](https://wiki.servoy.com/display/DOCS/Number) | **top**    | The top margin    | Required |
+| [Number](https://wiki.servoy.com/display/DOCS/Number) | **right**  | The right margin  | Required |
+| [Number](https://wiki.servoy.com/display/DOCS/Number) | **bottom** | The bottom margin | Required |
+| [Number](https://wiki.servoy.com/display/DOCS/Number) | **left**   | The left margin   | Required |
+
+**Returns**: [Exporter](#exporter) for call chaining.
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND SET PAGE MARGIN
+scopes.svyDocEditor.getExporter()
+    .setMargin(0.5, 0.5, 0.5, 0.5);
+```
+
+
+
+------
+
+##### setOrientation
+
+Sets the page orientation
+
+**Params**:
+
+| Type                                                  | Name            | Summary                                                      | Required |
+| ----------------------------------------------------- | --------------- | ------------------------------------------------------------ | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **orientation** | The page orientation, must be one of enum [ORIENTATION](#orientation) | Required |
+
+**Returns**: [Exporter](#exporter) for call chaining.
+
+**See Also:** [ORIENTATION](#orientation)
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND SET ORIENTATION
+scopes.svyDocEditor.getExporter()
+    .setOrientation(scopes.svyDocEditor.ORIENTATION.LANDSCAPE);
+```
+
+
+
+------
+
+##### setPageSize
+
+Sets the page size
+
+**Params**:
+
+| Type                                                  | Name         | Summary                                                | Required |
+| ----------------------------------------------------- | ------------ | ------------------------------------------------------ | -------- |
+| [String](https://wiki.servoy.com/display/DOCS/String) | **pageSize** | Page size, must be one of enum [PAGE_SIZE](#page-size) | Required |
+
+**Returns**: [Exporter](#exporter) for call chaining.
+
+**See Also:** [PAGE_SIZE](#page-size)
+
+**Example**:
+
+```javascript
+// GET EXPORTER AND SET PAGE SIZE
+scopes.svyDocEditor.getExporter()
+    .setPageSize(scopes.svyDocEditor.PAGE_SIZE.A4);
+```
