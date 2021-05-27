@@ -1,18 +1,10 @@
 [**Home**](https://github.com/Servoy/svyUtils/wiki)
 
+**[Smart Doc Editor Utils](https://github.com/Servoy/svyUtils/wiki/Smart-Doc-Editor-Utils)**
+
 [**Custom Dialogs**](https://github.com/Servoy/svyUtils/wiki/Custom-Dialogs)
 
-[**ExcelUtils**](https://github.com/Servoy/svyUtils/wiki/ExcelUtils)
+[**Excel Utils**](https://github.com/Servoy/svyUtils/wiki/ExcelUtils), [Full API Reference](https://github.com/Servoy/svyUtils/wiki/API-svyExcelUtils)
 
-[**LogManager**](https://github.com/Servoy/svyUtils/wiki/LogManager)
+[**Crypto Utils**](https://github.com/Servoy/svyUtils/wiki/svyCrypto)
 
-[**LogManager Appenders**](https://github.com/Servoy/svyUtils/wiki/LogManager-Appenders)
-
-[**svyCrypto**](https://github.com/Servoy/svyUtils/wiki/svyCrypto)
-
-
-***
-
-**API Documentation**
-
- - [API svyExcelUtils](https://github.com/Servoy/svyUtils/wiki/API-svyExcelUtils)
