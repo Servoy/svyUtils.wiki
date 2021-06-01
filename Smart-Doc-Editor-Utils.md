@@ -651,30 +651,6 @@ scopes.svyDocEditor.getExporter()
 
 ------
 
-##### setImageURL
-
-Sets the Image URL to be use in the export.
-
-**Params**:
-
-| Type                                                  | Name         | Summary       | Required |
-| ----------------------------------------------------- | ------------ | ------------- | -------- |
-| [String](https://wiki.servoy.com/display/DOCS/String) | **imageURL** | The Image URL | Required |
-
-**Returns**: [Exporter](#exporter) for call chaining.
-
-**Example**:
-
-```javascript
-// GET EXPORTER AND SET IMAGE URL
-scopes.svyDocEditor.getExporter()
-    .setImageURL(imageURL);
-```
-
-
-
-------
-
 ##### setMargin
 
 Sets the page margins
