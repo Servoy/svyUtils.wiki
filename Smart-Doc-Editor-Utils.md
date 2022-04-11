@@ -31,7 +31,7 @@ Then install the `svyUtils$documentEditor` module, also via the SPM. (Choose the
 
 ### Custom Tag Libraries
 
-This module provides methods to embed custom data-bound tag libraries in the component with a simple API. The tags allow end users do design custom documents which can easily be [merged with data](#document-merge). This gives the best experience for end-users, who won't need to understand anything about your database or your code. 
+This module provides methods to embed custom data-bound tag libraries in the component with a simple API. The tags allow end users do design custom documents which can easily be [merged with data](#document-merge). This gives the best experience for end-users, who won't need to understand anything about your database or your code.
 
 *For more info on tag libs and how to set tags at design-time, please see the [Smart Doc Editor](https://github.com/Servoy/smartDocumentEditor/wiki) wiki topic on **mention feeds***.
 
@@ -52,7 +52,7 @@ function createTags() {
 }
 ```
 
-As you can see, a [DocumentEditor](#documenteditor) object was created and bound to the runtime component. Then a [TagBuilder](#tagbuilder) object was then requested and bound to a specific data source `datasources.db.example_data.orders`. The tag builder can then generate field tags, using the [addField](#addfield) method. Each field can be a primary or related `DataProvider` in the context of the tag builder's data source.  
+As you can see, a [DocumentEditor](#documenteditor) object was created and bound to the runtime component. Then a [TagBuilder](#tagbuilder) object was then requested and bound to a specific data source `datasources.db.example_data.orders`. The tag builder can then generate field tags, using the [addField](#addfield) method. Each field can be a primary or related `DataProvider` in the context of the tag builder's data source.
 
 The list of available field tags is shown in a type-ahead selector whenever the `#` key is pressed. The result could look something like this:
 
@@ -62,10 +62,10 @@ The list of available field tags is shown in a type-ahead selector whenever the 
 
 #### Customize Tag Display Value
 
-Each tag has a `displayValue`, which is what the user will see. 
+Each tag has a `displayValue`, which is what the user will see.
 
 By default, the [TagBuilder](#tagbuilder) will generate a default value based on the data provider. If it's a *real* column in the tag builder's data source, the [JSColumn.title](https://wiki.servoy.com/display/DOCS/JSColumn#JSColumn-getTitle()) property is used. If the title property is empty, or the data provider is derived (i.e. calculated or aggregated), then the builder will *prettify* the name, with capital casing and spaces. For example, `product_description` would become `Product Description`.
-
+When this property starts with `i18n:` it will translate the value.  
 Custom display values can be specified with the [addField](#addfield) method as an optional parameter `displayValue`.  For example:
 
 ```javascript
@@ -93,7 +93,21 @@ The result could look something like this:
 
 <img src="images/svyDocEditorTagLibsRelated.JPG" alt="Related Data" width="33%" height="33%" />
 
+#### Formatting Data
+The [TagBuilder](#tagbuilder) supports also formats, in that case when replacing the tags the format will be applied to the given data.
+```javascript
+editor.tagBuilder(datasources.db.example_data.orders)
+		.addField('orders_to_customers.registration_date', 'Customer.RegistrationDate', 'dd-MM-yyyy')
+```
+In the given sample the format `dd-MM-yyyy` will be applied when the document [merge](#documentmerge) is done
 
+#### Ignore dataprovider validation
+The [TagBuilder](#tagbuilder) also supports fields that are not real fields. This can be used in combination with [Overwrites](#Overwrites)
+```javascript
+editor.tagBuilder(datasources.db.example_data.orders)
+		.addField('CURRENT_DATE', 'currentDate', 'dd-MM-yyyy', true)
+```
+In the given sample there will be no validation done for the field CURRENT_DATE on the selected datasource.
 
 #### Repeater Tags
 
@@ -116,13 +130,11 @@ You can see that a `$startRepeater` tag was automatically generated for the `qua
 
 When the document is [merged](#documentmerge), all the content between the `$startRepeater` tag and the `$endRepeater` will be repeated for each record in the repeater tag's related [FoundSet](https://wiki.servoy.com/display/DOCS/JSFoundSet).
 
-
-
 ------
 
 ### Document Merge
 
-A document editor component can be initialized to have [custom tag libraries](#custom-tag-libraries) embedded in it. Each tag contains a **display value** (what the user will see) and a **real value** (what the application will see). There are also [repeater tags](repeater-tags), that specify where content will be repeated. 
+A document editor component can be initialized to have [custom tag libraries](#custom-tag-libraries) embedded in it. Each tag contains a **display value** (what the user will see) and a **real value** (what the application will see). There are also [repeater tags](repeater-tags), that specify where content will be repeated.
 
 When the document is merged, the tags will be replaced with record data. For example:
 
@@ -142,9 +154,70 @@ The result could look something like this:
 | ---------------------------------------------------------- | ---------------------------------------------------------- |
 | <img src="images/doc_merge_before.JPG" alt="Repeat Tags"/> | <img src="images/doc_merge_after.JPG" alt="Repeat Tags" /> |
 
-As you can see the `#` field tags were replaced with the actual record data from the `orders` table. And the [related data](#related-data) from the `order_details` and `products` tables were also merged. The `$` repeater tags were applied to the <u>3</u> records in the related `orders_to_order_details` foundset. (You may also notice that the table header was intuitively skipped.) 
+As you can see the `#` field tags were replaced with the actual record data from the `orders` table. And the [related data](#related-data) from the `order_details` and `products` tables were also merged. The `$` repeater tags were applied to the <u>3</u> records in the related `orders_to_order_details` foundset. (You may also notice that the table header was intuitively skipped.)
 
-Not bad for 1 line of code!
+#### Overwrites
+THe merge function supports also overwrites
+That means that each tag or repeat or if tag can be validated.
+
+```javascript
+function mergeTags(){
+
+	// get merged content for the selected record in the form
+	content = editor.mergeTags(foundset.getSelectedRecord(),true, null, ifParser, mentionOverwrite, repeatOverwrite);
+}
+```
+
+As you can see we have 3 extra functions defined in the mergeTags call.
+Each function will be called for each tag or item that it finds.
+
+#### ifParser function
+In this case the function is called when it is given to the mergeTags function.
+````javascript
+function ifParser(realValue, record) {
+	application.output('Document Ifparser - realValue: `' + realValue + '` record: `' + record + '`');
+	if (realValue == 'canShowDateOfBirth') {
+		return false;
+	}
+	return true;
+}
+````
+
+The sample code is checking if the realValue of the ifTag matches the value.
+When it is doing that it is returning false, in the merge this will result in a complete remove of the block.
+While true will only remove the if tags.
+
+
+#### mentionOverwrite function
+In this case the function is called when it is given to the mergeTags function.
+````javascript
+function mentionOverwrite(dataprovider, relation, record, value, mentionRealvalue, mentionDisplayValue) {
+	application.output('Document mentionCallback -  value: `' + value + "` dataprovider: `" + dataprovider + "` relationName: `" + relation + "` record: `" + record + "` mentionRealValue: `" + mentionRealvalue + "`");
+	if (mentionRealvalue === 'CURRENT_DATE') {
+		return new Date();
+	}
+	return value;
+}
+````
+
+The sample code is checking if the realValue of the mention matches the value.
+This can overwrite every value.. and when there is a format set it will also format that value.
+When you return null it will hide the tag value
+
+#### repeatOverwrite function
+In this case the function is called when it is given to the mergeTags function.
+````javascript
+function repeatOverwrite(relationName, mentionRealValue, record) {
+	application.output('Document repeatCallback - realValue: `' + mentionRealValue + '` relationName: `' + relationName + '` record: `' + record + '`');
+	if (mentionRealValue === 'this_relation_should_not_be_displayed') {
+		return false;
+	}
+	return true;
+}
+````
+
+The sample code is checking if the realValue of the mention matches the value.
+This is almost the same as an ifTag so you can really use it to filter data.
 
 ### PDF Export
 
@@ -257,7 +330,7 @@ Gets an instance of document editor for the specified component.
 | ------------------------------------------------------------ | ---------- | ----------------------------- | -------- |
 | [RuntimeWebComponent](https://wiki.servoy.com/display/DOCS/RuntimeWebComponent)\<SmartDocumentEditor> | **editor** | The real doc editor component | required |
 
-**Returns**: [DocumentEditor](#documenteditor) 
+**Returns**: [DocumentEditor](#documenteditor)
 
 **Example**:
 
@@ -275,7 +348,7 @@ Gets an exporter to configure and export documents
 
 **Params**: *None*
 
-**Returns**: [Exporter](#exporter) 
+**Returns**: [Exporter](#exporter)
 
 **Example**:
 
@@ -298,7 +371,7 @@ Merges a document template with data, executing repeater tags, replacing field t
 | [String](https://wiki.servoy.com/display/DOCS/String)     | **content** | The document template to be merged | required |
 | [JSRecord](https://wiki.servoy.com/display/DOCS/JSRecord) | **data**    | The data which will be merged      | required |
 
-**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The content which 
+**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The content which
 
 **Example**:
 
@@ -334,7 +407,7 @@ function onOpen(){
 
 ------
 
-### DocumentEditor 
+### DocumentEditor
 
 An simple class to wrap a document editor component instance, exposing basic methods.
 
@@ -354,7 +427,7 @@ An simple class to wrap a document editor component instance, exposing basic met
 
 ##### tagBuilder
 
-Gets a tag builder instance bound to this editor. 
+Gets a tag builder instance bound to this editor.
 
 **Params**:
 
@@ -378,7 +451,7 @@ var tagBuilder = editor.tagBuilder(datasources.db.example_data.orders);
 
 Gets this editor's content, optionally with inline CSS and filtered stylesheet. Ideal to save or export the content.
 
-**Params**: 
+**Params**:
 
 | Type                                                  | Name                     | Summary                                                      | Required                     |
 | ----------------------------------------------------- | ------------------------ | ------------------------------------------------------------ | ---------------------------- |
@@ -416,7 +489,7 @@ Merges this editor's current content with data, executing repeater tags, replaci
 | Boolean                                                   | **withInlineCSS**        | Option to also inline the CSS when merging. This is recommend if the result will be exported.<br /><u>Note</u>: There is a performance impact, so this parameter should be ignored if the result will be rendered in the component anyway. | optional: default is `false` |
 | [String](https://wiki.servoy.com/display/DOCS/String)     | **filterStyleSheetName** | The style sheet name to filter. Only this style sheet will be inline. This is ideal for a custom style to be used, say in an email template.<br /><u>Note</u>: The path and .css extension should be skipped. | optional                     |
 
-**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The merged content 
+**Returns**: [String](https://wiki.servoy.com/display/DOCS/String) The merged content
 
 **Example**:
 
@@ -576,7 +649,7 @@ scopes.svyDocEditor.getExporter()
 
 ##### exportToPDF
 
-Exports to PDF with 
+Exports to PDF with
 
 **Params**: *None*
 
@@ -602,7 +675,7 @@ plugins.file.openFile(pdf);
 
 ##### setContent
 
-Sets the content to be exported. 
+Sets the content to be exported.
 
 **Params**:
 
@@ -629,7 +702,7 @@ scopes.svyDocEditor.getExporter()
 
 ##### setCSS
 
-Sets the CSS to be use in the export. In this way, CSS can be inlined and the PDF is self-contained. 
+Sets the CSS to be use in the export. In this way, CSS can be inlined and the PDF is self-contained.
 
 **Params**:
 
