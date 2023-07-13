@@ -2,7 +2,7 @@
 svyExcelUtils is a wrapper for Apache POI's excel library and allows to read and write xls and xlsx files directly from within Servoy.
 
 # Installation
-svyExcelUtils is dependent on some external libraries, some of which are already part of Servoy's Jasper plugin. So to use the functionality, you need to install at least the basic version of the latest Jasper plugin available here: https://www.servoyforge.net/projects/servoy-jasperreports/files
+svyExcelUtils is dependent on some external libraries, some of which are already part of Servoy's Jasper plugin. So to use the functionality, you need to install at least the basic version of the latest Jasper plugin available here: https://github.com/Servoy/servoy_jasperreports/releases
 
 Please read the following instructions carefully. Due to different signatures in different Servoy versions and different Jasper plugin versions, there are a few variants of dependencies.
 
@@ -12,7 +12,7 @@ For support of xlsx, **some additional libraries are required** depending on the
 
 You may sign the libraries in the poi directory just as you would sign any plugin. For convenience all these libraries are signed with Servoy's certificate. So if you do not sign the application server with your own certificate, you should not run into signature problems.
 
-Please make sure you are using the Jasper plugin version that **matches the Servoy version**. You can find the right version on [ServoyForge](https://www.servoyforge.net/projects/servoy-jasperreports/files). There are several downloads of the same plugin version, each signed with the code signing certificate used since a specific Servoy version. For example, for Jasper plugin version 6.4.1 you will find 3 downloads: [Package]_v.6.4.1 (Servoy version < 8.4), [Package]_v.6.4.1_svy84 (Servoy version >= 8.4) and [Package]_v.6.4.1_2019.12.1 (Servoy version >= 2019.12.1).
+Please make sure you are using the Jasper plugin version that **matches the Servoy version**. You can find the right version [here](https://github.com/Servoy/servoy_jasperreports/releases). There are several downloads of the same plugin version, each signed with the code signing certificate used since a specific Servoy version. For example, for Jasper plugin version 6.4.1 you will find 3 downloads: [Package]_v.6.4.1 (Servoy version < 8.4), [Package]_v.6.4.1_svy84 (Servoy version >= 8.4) and [Package]_v.6.4.1_2019.12.1 (Servoy version >= 2019.12.1).
 
 #### Servoy **2023.06** or later and Jasper plugin **2022.3.1_6.20.0** or later
 
