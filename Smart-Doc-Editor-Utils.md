@@ -191,7 +191,7 @@ While true will only remove the if tags.
 #### mentionOverwrite function
 In this case the function is called when it is given to the mergeTags function.
 ````javascript
-function mentionOverwrite(dataprovider, relation, record, value, mentionRealvalue, mentionDisplayValue) {
+function mentionOverwrite(mentionRealvalue, mentionDisplayValue, dataprovider, relationName, record) {
 	application.output('Document mentionCallback -  value: `' + value + "` dataprovider: `" + dataprovider + "` relationName: `" + relation + "` record: `" + record + "` mentionRealValue: `" + mentionRealvalue + "`");
 	if (mentionRealvalue === 'CURRENT_DATE') {
 		return new Date();
@@ -207,7 +207,7 @@ When you return null it will hide the tag value
 #### repeatOverwrite function
 In this case the function is called when it is given to the mergeTags function.
 ````javascript
-function repeatOverwrite(relationName, mentionRealValue, record) {
+function repeatOverwrite(mentionRealValue, relationName, record) {
 	application.output('Document repeatCallback - realValue: `' + mentionRealValue + '` relationName: `' + relationName + '` record: `' + record + '`');
 	if (mentionRealValue === 'this_relation_should_not_be_displayed') {
 		return false;
