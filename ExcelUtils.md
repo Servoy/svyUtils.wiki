@@ -14,6 +14,12 @@ Please make sure you are using the Jasper plugin version that **matches the Serv
 
 **Smart client deployment** only note: You may sign the libraries in the poi directory just as you would sign any plugin. For convenience all these libraries are signed with Servoy's certificate. So if you do not sign the application server with your own certificate, you should not run into signature problems.
 
+#### Servoy **2023.12** or later and Jasper plugin **2022.3.1_6.20.0** or later
+
+Make sure you have downloaded version v2023.3.1 or later of the svyUtils solution.
+
+Then download this [poi.zip](/Servoy/svyUtils/wiki/svyExcelUtils/plugins_2023_12/poi.zip) and copy all the files contained in application_server/plugins/poi (make sure the directory is empty before). 
+
 #### Servoy **2023.09** or later and Jasper plugin **2022.3.1_6.20.0** or later
 
 Make sure you have downloaded version v2023.3.1 or later of the svyUtils solution.
